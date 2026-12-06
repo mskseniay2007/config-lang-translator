@@ -1,0 +1,6 @@
+{# Конфигурация веб-сервера #}
+port: 8080
+maxworkers: 4
+totalthreads: $[ * maxworkers 2 ]
+minthreads: $[ min 10 5 port ]
+allowedports: (list 80 443 8080)

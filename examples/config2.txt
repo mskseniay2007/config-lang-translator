@@ -1,0 +1,6 @@
+{# Настройки интернет-магазина #}
+baseprice: 1000
+discount: 150
+finalprice: $[ - baseprice discount ]
+minprice: $[ min finalprice 500 2000 ]
+categories: (list 1 2 3 4 5)
