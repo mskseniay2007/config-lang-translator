@@ -1,0 +1,26 @@
+start: statement*
+
+?statement: const_decl
+
+const_decl: NAME ":" value
+
+?value: number
+      | array
+      | prefix_expr
+      | NAME
+
+number: /\d+/
+array: "(list" value* ")"
+prefix_expr: "$[" OPERATOR value+ "]"
+
+OPERATOR: "+" | "-" | "*" | "/" | "min"
+
+NAME: /[a-z]+/
+
+// Многострочные комментарии
+COMMENT: /{#(.|\n)*?#}/
+
+// Игнорируем пробелы и комментарии
+%import common.WS
+%ignore WS
+%ignore COMMENT
